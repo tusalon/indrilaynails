@@ -1,0 +1,22 @@
+{
+  "name": "IndrilayNails",
+  "short_name": "IndrilayNails",
+  "description": "Uñas y belleza - Tu espacio de cuidado personal",
+  "start_url": "/indrilaynails/",
+  "scope": "/indrilaynails/",
+  "display": "standalone",
+  "background_color": "#ec4899",
+  "theme_color": "#ec4899",
+  "icons": [
+    {
+      "src": "/indrilaynails/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/indrilaynails/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
