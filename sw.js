@@ -1,6 +1,6 @@
 // sw.js - Service Worker para IndrilayNails
 
-const CACHE_NAME = 'indrilaynails-v25';
+const CACHE_NAME = 'indrilaynails-v29';
 const urlsToCache = [
   '/indrilaynails/',
   '/indrilaynails/index.html',
