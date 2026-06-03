@@ -1,6 +1,6 @@
 // sw.js - Service Worker para IndrilayNails
 
-const CACHE_NAME = 'indrilaynails-v29';
+const CACHE_NAME = 'indrilaynails-v49';
 const urlsToCache = [
   '/indrilaynails/',
   '/indrilaynails/index.html',
@@ -17,7 +17,16 @@ const urlsToCache = [
   '/indrilaynails/icons/icon-152x152.png',
   '/indrilaynails/icons/icon-192x192.png',
   '/indrilaynails/icons/icon-384x384.png',
-  '/indrilaynails/icons/icon-512x512.png'
+  '/indrilaynails/icons/icon-512x512.png',
+  '/indrilaynails/vendor/react.production.min.js',
+  '/indrilaynails/vendor/react-dom.production.min.js',
+  '/indrilaynails/vendor/babel.min.js',
+  '/indrilaynails/vendor/bcrypt.min.js',
+  '/indrilaynails/vendor/tailwind-browser.js',
+  '/indrilaynails/vendor/lucide/lucide.css',
+  '/indrilaynails/vendor/lucide/lucide.woff2',
+  '/indrilaynails/utils/push-config.js',
+  '/indrilaynails/utils/push-notifications.js'
 ];
 
 // ============================================
@@ -137,6 +146,51 @@ self.addEventListener('message', event => {
       });
     });
   }
+});
+
+// ============================================
+// WEB PUSH OPCIONAL
+// ============================================
+self.addEventListener('push', event => {
+  let payload = {};
+
+  try {
+    payload = event.data ? event.data.json() : {};
+  } catch (error) {
+    payload = {
+      title: 'RservasRoma',
+      body: event.data ? event.data.text() : 'Tienes una nueva notificación'
+    };
+  }
+
+  const title = payload.title || 'RservasRoma';
+  const options = {
+    body: payload.body || 'Tienes una nueva notificación',
+    icon: '/indrilaynails/icons/icon-192x192.png',
+    badge: '/indrilaynails/icons/icon-96x96.png',
+    tag: payload.tag || 'rservasroma',
+    data: {
+      url: payload.url || '/indrilaynails/admin.html',
+      ...(payload.data || {})
+    }
+  };
+
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+
+  const targetUrl = event.notification?.data?.url || '/indrilaynails/admin.html';
+  event.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then(clientList => {
+      for (const client of clientList) {
+        if (client.url.includes(targetUrl) && 'focus' in client) return client.focus();
+      }
+      if (clients.openWindow) return clients.openWindow(targetUrl);
+      return null;
+    })
+  );
 });
 
 console.log('✅ Service Worker configurado para IndrilayNails');
